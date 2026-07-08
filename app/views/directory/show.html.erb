@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h3><%= @employee.full_name %></h3>
+      <a href="/directory" class="btn btn-outline-secondary btn-sm">Back to Directory</a>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4 text-center">
+          <% if @employee.avatar_url.present? %>
+            <img src="/directory/avatar?url=<%= @employee.avatar_url %>" class="img-fluid rounded-circle mb-3" style="max-width: 200px;">
+          <% else %>
+            <i class="bi bi-person-circle" style="font-size: 8rem;"></i>
+          <% end %>
+        </div>
+        <div class="col-md-8">
+          <table class="table">
+            <tr><th>Email</th><td><%= @employee.email %></td></tr>
+            <tr><th>Department</th><td><%= @employee.work_info&.department %></td></tr>
+            <tr><th>Title</th><td><%= @employee.work_info&.title %></td></tr>
+            <tr><th>Start Date</th><td><%= @employee.work_info&.date_started %></td></tr>
+            <tr><th>SSN</th><td><%= @employee.work_info&.SSN %></td></tr>
+            <tr><th>Bio</th><td><%= raw @employee.bio %></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <% if @employee == current_user %>
+        <hr>
+        <h5>Update Your Bio</h5>
+        <form action="/directory/update_bio" method="post">
+          <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+          <div class="mb-3">
+            <textarea name="bio" class="form-control" rows="3"><%= current_user.bio %></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Bio</button>
+        </form>
+      <% end %>
+    </div>
+  </div>
+</div>

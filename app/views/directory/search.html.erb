@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <h2><i class="bi bi-search"></i> Search Results</h2>
+
+  <form action="/directory/search" method="get" class="row g-3 mb-4">
+    <div class="col-md-8">
+      <input type="text" name="q" class="form-control" placeholder="Search by name or email..." value="<%= params[:q] %>">
+    </div>
+    <div class="col-md-4">
+      <button type="submit" class="btn btn-primary">Search</button>
+      <a href="/directory" class="btn btn-outline-secondary">Back</a>
+    </div>
+  </form>
+
+  <% if @results.any? %>
+    <p class="text-muted">Found <%= @results.count %> result(s) for "<%= params[:q] %>"</p>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @results.each do |employee| %>
+            <tr>
+              <td><%= employee.full_name %></td>
+              <td><%= employee.email %></td>
+              <td><%= employee.work_info&.department %></td>
+              <td>
+                <a href="/directory/<%= employee.id %>" class="btn btn-sm btn-outline-primary">View Profile</a>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="alert alert-info">No employees found matching "<%= params[:q] %>"</div>
+  <% end %>
+</div>

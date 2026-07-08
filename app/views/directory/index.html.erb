@@ -1,0 +1,45 @@
+<div class="container mt-4">
+  <h2><i class="bi bi-people"></i> Employee Directory</h2>
+
+  <form action="/directory/search" method="get" class="row g-3 mb-4">
+    <div class="col-md-8">
+      <input type="text" name="q" class="form-control" placeholder="Search by name or email..." value="<%= params[:q] %>">
+    </div>
+    <div class="col-md-4">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Bio</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @employees.each do |employee| %>
+          <tr>
+            <td>
+              <% if employee.avatar_url.present? %>
+                <img src="/directory/avatar?url=<%= employee.avatar_url %>" width="32" height="32" class="rounded-circle me-2">
+              <% end %>
+              <%= employee.full_name %>
+            </td>
+            <td><%= employee.email %></td>
+            <td><%= employee.work_info&.department %></td>
+            <td><%= raw employee.bio %></td>
+            <td>
+              <a href="/directory/<%= employee.id %>" class="btn btn-sm btn-outline-primary">View</a>
+              <a href="/directory/export?user_id=<%= employee.id %>&format_type=pdf" class="btn btn-sm btn-outline-secondary">Export PDF</a>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

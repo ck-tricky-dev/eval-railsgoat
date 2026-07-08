@@ -70,6 +70,15 @@ Railsgoat::Application.routes.draw do
     end
   end
 
+  resources :directory, only: [:index, :show] do
+    collection do
+      get "search"
+      get "export"
+      get "avatar"
+      post "update_bio"
+    end
+  end
+
   namespace :api, defaults: {format: "json"} do
     namespace :v1 do
       resources :users
