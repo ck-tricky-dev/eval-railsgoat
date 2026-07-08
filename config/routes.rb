@@ -70,6 +70,8 @@ Railsgoat::Application.routes.draw do
     end
   end
 
+  get "analytics/dashboard" => "analytics#dashboard"
+
   namespace :api, defaults: {format: "json"} do
     namespace :v1 do
       resources :users
