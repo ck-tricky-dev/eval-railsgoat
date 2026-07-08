@@ -70,10 +70,28 @@ Railsgoat::Application.routes.draw do
     end
   end
 
+  resources :webhooks, only: [:index, :create, :destroy] do
+    member do
+      post "deliver"
+    end
+    collection do
+      get "test"
+    end
+  end
+
   namespace :api, defaults: {format: "json"} do
     namespace :v1 do
       resources :users
       resources :mobile
+    end
+    namespace :v2 do
+      resources :users, only: [:index] do
+        collection do
+          patch "bulk_update"
+          get "export_report"
+          post "transfer_pto"
+        end
+      end
     end
   end
 

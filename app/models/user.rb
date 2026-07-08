@@ -18,6 +18,8 @@ class User < ApplicationRecord
   has_many :performance, dependent: :destroy
   has_many :pay, dependent: :destroy
   has_many :messages, foreign_key: :receiver_id, dependent: :destroy
+  has_many :webhooks, dependent: :destroy
+  has_many :api_tokens, dependent: :destroy
 
   before_save :hash_password
   after_create { generate_token(:auth_token) }
