@@ -23,6 +23,7 @@ Railsgoat::Application.routes.draw do
     resources :performance
     resources :benefit_forms
     resources :messages
+    resources :documents
 
     resources :pay do
       collection do
